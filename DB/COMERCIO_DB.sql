@@ -160,7 +160,7 @@ BEGIN
 END
 GO
 
-CREATE PROCEDURE dbo.sp_InsertarVenta
+ALTER PROCEDURE dbo.sp_InsertarVenta
     @NumeroFactura      VARCHAR(50),
     @Fecha              DATETIME,
     @IdCliente          INT,

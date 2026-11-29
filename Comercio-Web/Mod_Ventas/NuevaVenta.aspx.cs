@@ -274,11 +274,6 @@ namespace Presentacion.Mod_Ventas
 
                 limpiarFormulario();
                 Response.Redirect("~/Mod_Ventas/Factura.aspx", false);
-
-               // lblMensajeExito.Text = "¡Venta realizada con éxito! Nro. de factura: " + nuevaVenta.NumeroFactura;
-               // pnlVentaExitosa.Visible = true;
-               // Response.Redirect("~/Mod_Ventas/Factura.aspx", false);
-
             }
             catch ( Exception ex)
             {
@@ -289,11 +284,6 @@ namespace Presentacion.Mod_Ventas
         protected void btnCancelar_Click(Object sender, EventArgs e)
         {
             limpiarFormulario();
-        }
-
-        protected void btnAceptarMensaje_Click(Object sender, EventArgs e)
-        {
-            pnlVentaExitosa.Visible = false;
         }
         protected void limpiarFormulario()
         {

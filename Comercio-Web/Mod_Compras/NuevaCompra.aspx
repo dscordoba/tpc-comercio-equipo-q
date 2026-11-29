@@ -17,6 +17,31 @@ function validarCompra() {
 
     return valProveedor && valFecha && valFactura;
 }
+
+function abrirConfirmarCompra() { 
+    if (!validarCompra()) {
+        return false;
+    }
+
+    const modalEl = document.getElementById("modalConfirmarCompra");
+    const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+    modal.show();
+
+    return false
+}
+
+function ejecutarConfirmarCompra() { 
+    const modalEl = document.getElementById("modalConfirmarCompra");
+    const modal = bootstrap.Modal.getInstance(modalEl);
+    if (modal) {
+        modal.hide();
+    }
+
+    const btnConfirmar = document.getElementById("<%= btnConfirmarPostback.ClientID %>");
+    if (btnConfirmar) { 
+        btnConfirmar.click();
+    }
+}
 </script>
 </asp:Content>
 
@@ -143,7 +168,7 @@ function validarCompra() {
                         <asp:Label ID="lblExito" runat="server" CssClass="text-success fw-bold d-block mt-3 text-center" Visible="false"></asp:Label>
                         <!-- botones -->
                         <div class="d-flex flex-column flex-sm-row justify-content-center gap-2 mt-4">
-                            <asp:Button ID="btnConfirmar" runat="server" Text="Confirmar compra" CssClass="btn btn-primary px-3" OnClientClick="return validarCompra();" OnClick="btnConfirmar_Click" />
+                            <asp:Button ID="btnConfirmar" runat="server" Text="Confirmar compra" CssClass="btn btn-primary px-3" OnClientClick="return abrirConfirmarCompra();" />
                             <asp:Button ID="btnCancelar" runat="server" Text="Cancelar" CssClass="btn btn-outline-secondary px-3" OnClick="btnCancelar_Click" />
                         </div>
 
@@ -155,4 +180,22 @@ function validarCompra() {
 
     </div>
 
+    <div class="modal fade" id="modalConfirmarCompra" tabindex="-1" aria-labelledby="lblTituloConfirmarCompra" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="lblTituloConfirmarCompra">Confirmar compra</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">¿esta seguro de realizar la compra?</div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="ejecutarConfirmarCompra();">Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Boton servidor oculto que ejecuta btnConfirmarClick -->
+    <asp:Button ID="btnConfirmarPostback" runat="server" CssClass="d-none" OnClick="btnConfirmar_Click" />
 </asp:Content>

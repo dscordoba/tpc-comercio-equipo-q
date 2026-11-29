@@ -13,7 +13,32 @@ function validarLineaVenta() {
         const valCliente = validarRequerido(document.getElementById("ddlCliente"));
                 
         return valCliente;
+}
+
+function abrirConfirmacionVenta() { 
+    if (!validarVenta()) { 
+        return false;
     }
+
+    const modalEl = document.getElementById("modalConfirmarVenta");
+    const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+    modal.show();
+
+    return false;
+}
+
+function ejecutarConfirmacionVenta() { 
+    const modalEl = document.getElementById("modalConfirmarVenta");
+    const modal = bootstrap.Modal.getInstance(modalEl);
+    if (modal) { 
+        modal.hide();
+    }
+
+    const btnConfirmar = document.getElementById("<%= btnConfirmarPostback.ClientID %>");
+    if (btnConfirmar) { 
+        btnConfirmar.click();
+    }
+}
 
     </script>
 </asp:Content>
@@ -34,14 +59,6 @@ function validarLineaVenta() {
                 </nav>
             </div>
         </div>
-
-        <!-- Venta Exitosa -->
-        <asp:Panel ID="pnlVentaExitosa" runat ="server" Visible="false" CssClass="alert alert-success d-flex align-items-center justify-content-between shadow-sm mb-3" role="alert">
-            <div>
-                <asp:Label ID="lblMensajeExito" runat="server" CssClass="fw-bold mb-0" Text="¡Venta realizada con éxito!"></asp:Label>
-            </div>
-            <asp:Button ID="btnAceptarMensaje" runat="server" Text="Aceptar" CssClass="btn btn-success btn-sm ms-3" CausesValidation="false" OnClick="btnAceptarMensaje_Click" />
-        </asp:Panel>
 
         <div class="row">
 
@@ -157,7 +174,7 @@ function validarLineaVenta() {
 
                             <!-- botones -->
                             <div class="d-flex flex-column flex-sm-row justify-content-center gap-2 mt-4">
-                                <asp:Button ID="btnConfirmar" runat="server" Text="Confirmar venta" CssClass="btn btn-primary px-3" OnClientClick="return validarVenta();" OnClick="btnConfirmar_Click" />
+                                <asp:Button ID="btnConfirmar" runat="server" Text="Confirmar venta" CssClass="btn btn-primary px-3" OnClientClick="return abrirConfirmacionVenta();" />
                                 <asp:Button ID="btnCancelar" runat="server" Text="Cancelar" CssClass="btn btn-outline-secondary px-3" CausesValidation="false" OnClick="btnCancelar_Click" />
                             </div>
                         </div>
@@ -167,6 +184,25 @@ function validarLineaVenta() {
             </div>
 
         </div>
-
     </div>
+
+    <div class="modal fade" id="modalConfirmarVenta" tabindex="-1" aria-labelledby="lblTituloConfirmarVenta" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="lblTituloConfirmarVenta">Confirmar Venta</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">¿Esta seguro de realizar la venta?</div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="ejecutarConfirmacionVenta();">Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Boton servidor oculto que ejecuta btnConfirmar_Click -->
+    <asp:Button ID="btnConfirmarPostback" runat="server" CssClass="d-none" OnClick="btnConfirmar_Click" />
+  
 </asp:Content>
