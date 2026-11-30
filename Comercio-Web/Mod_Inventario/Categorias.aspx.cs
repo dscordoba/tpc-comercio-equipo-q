@@ -14,7 +14,8 @@ namespace Presentacion.Inventario
         private void cargarGrilla()
         {
             CategoriaNegocio negocio = new CategoriaNegocio();
-            dgvCategorias.DataSource = negocio.listar();
+            Session["ListarCategorias"] = negocio.listar();
+            dgvCategorias.DataSource = Session["ListarCategorias"];
             dgvCategorias.DataBind();
         }
         protected void Page_Load(object sender, EventArgs e)

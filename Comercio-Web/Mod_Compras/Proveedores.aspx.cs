@@ -74,7 +74,8 @@ namespace Presentacion.Compras
         private void cargarGrilla()
         {
             ProveedorNegocio negocio = new ProveedorNegocio();
-            dgvProveedores.DataSource = negocio.listarConSP();
+            Session.Add("listaProveedores", negocio.listarConSP());
+            dgvProveedores.DataSource = Session["listaProveedores"];
             dgvProveedores.DataBind();
         }
 
@@ -175,6 +176,14 @@ namespace Presentacion.Compras
         protected void btnCancelar_Click(object sender, EventArgs e)
         {
             limpiarFormulario();
+        }
+
+        protected void txtFiltro_TextChanged(object sender, EventArgs e)
+        {
+            List<Proveedor> lista = (List<Proveedor>)Session["listaProveedores"];
+            List<Proveedor> listaFiltrada = lista.FindAll(x => x.RazonSocial.ToUpper().Contains(txtFiltro.Text.ToUpper()) || x.Cuit.ToUpper().Contains(txtFiltro.Text.ToUpper()));
+            dgvProveedores.DataSource = listaFiltrada;
+            dgvProveedores.DataBind();
         }
     }
 }

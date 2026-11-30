@@ -82,15 +82,14 @@ namespace Negocio
             try
             {
                 datos.setearConsulta(
-                    "INSERT INTO Proveedores (RazonSocial, Cuit, Email, Telefono, Activo)" +
-                    "VALUES (@razonSocial, @cuit, @email, @telefono, @activo)"
+                    "INSERT INTO Proveedores (RazonSocial, Cuit, Email, Telefono)" +
+                    "VALUES (@razonSocial, @cuit, @email, @telefono)"
                     );
 
                 datos.setearParametro("@razonSocial", nuevo.RazonSocial);
                 datos.setearParametro("@cuit", nuevo.Cuit);
                 datos.setearParametro("@email", nuevo.Email);
                 datos.setearParametro("@telefono", nuevo.Telefono);
-                datos.setearParametro("@activo", nuevo.Activo);
 
                 datos.ejecutarAccion();   
             }
@@ -104,15 +103,14 @@ namespace Negocio
             }
         }
 
-        public void modificar( Proveedor proveedor)
+        public void modificar(Proveedor proveedor)
         {
             ConexionDatos datos = new ConexionDatos();
             try
             {
                 datos.setearConsulta(
-                    "UPDATE PROVEEDORES" + "SET RazonSocial = @razonSocial, Cuit = @cuit, Email = @email, Telefono = @telefono, Activo = @activo" +
-                    "WHERE Id = @id"
-                    );
+                    "UPDATE PROVEEDORES SET RazonSocial = @razonSocial, Cuit = @cuit, Email = @email, Telefono = @telefono, Activo = @activo WHERE Id = @id"
+                );
 
                 datos.setearParametro("@id", proveedor.Id);
                 datos.setearParametro("@razonSocial", proveedor.RazonSocial);

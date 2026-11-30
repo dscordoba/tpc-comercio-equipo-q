@@ -2,10 +2,10 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script>
-function validarCategoria() { 
-    const valDescripcion = validarRequerido(document.getElementById("txtDescripcion"));
-    return valDescripcion;
-}
+        function validarCategoria() { 
+            const valDescripcion = validarRequerido(document.getElementById("txtDescripcion"));
+            return valDescripcion;
+        }
     </script>
 </asp:Content>
 
@@ -39,7 +39,7 @@ function validarCategoria() {
                                 <asp:Panel ID="pnlFiltro" runat="server" DefaultButton="btnBuscar">
                                     <div class="input-group mb-3">
                                         <span class="input-group-text fw-bold">Filtrar</span>
-                                        <asp:TextBox ID="txtFiltro" runat="server" CssClass="form-control" placeholder="Filtrar descripción..." AutoPostBack="true" OnTextChanged="txtFiltro_TextChanged"></asp:TextBox>
+                                        <asp:TextBox ID="txtFiltro" runat="server" CssClass="form-control" placeholder="Descripción..." AutoPostBack="true" OnTextChanged="txtFiltro_TextChanged"></asp:TextBox>
                                         <asp:Button ID="btnBuscar" runat="server" OnClick="txtFiltro_TextChanged" Style="display:none;" />
                                      </div>
                                 </asp:Panel>
@@ -47,7 +47,14 @@ function validarCategoria() {
                         </div>
 
                         <div class="table-responsive">
-                            <asp:GridView ID="dgvCategorias" runat="server" AutoGenerateColumns="false" DataKeyNames="Id" OnSelectedIndexChanged="dgvCategorias_SelectedIndexChanged" CssClass="table table-striped table-hover border align-middle mb-0" ShowHeaderWhenEmpty="true" EmptyDataText="No se encontraron Categorias.">
+                            <asp:GridView ID="dgvCategorias" runat="server" 
+                                AutoGenerateColumns="False" 
+                                DataKeyNames="Id" 
+                                ShowHeaderWhenEmpty="true" 
+                                EmptyDataText="No se encontraron categorías."
+                                EmptyDataRowStyle-CssClass="text-center text-muted py-4"
+                                OnSelectedIndexChanged="dgvCategorias_SelectedIndexChanged" 
+                                CssClass="table table-striped table-hover border align-middle mb-0">
                                 <HeaderStyle CssClass="table-info" />
                                 <Columns>
                                     <asp:TemplateField HeaderText="Id" >

@@ -49,7 +49,7 @@
                                     <asp:Panel ID="pnlFiltro" runat="server" DefaultButton="btnBuscar">
                                         <div class="input-group mb-3">
                                             <span class="input-group-text fw-bold">Filtrar</span>
-                                            <asp:TextBox ID="txtFiltro" runat="server" CssClass="form-control" placeholder="Filtrar código o nombre..." AutoPostBack="true" OnTextChanged="txtFiltro_TextChanged">
+                                            <asp:TextBox ID="txtFiltro" runat="server" CssClass="form-control" placeholder="Código o Nombre..." AutoPostBack="true" OnTextChanged="txtFiltro_TextChanged">
                                             </asp:TextBox>
                                             <asp:Button ID="btnBuscar" runat="server" OnClick="txtFiltro_TextChanged" Style="display:none;" />
                                         </div>
@@ -58,8 +58,14 @@
                             </div>
 
                             <div class="table-responsive">
-                                <asp:GridView ID="dgvProductos" runat="server" AutoGenerateColumns="False" DataKeyNames="Id" OnSelectedIndexChanged="dgvProductos_SelectedIndexChanged" 
-                                    CssClass="table table-striped table-hover border align-middle mb-0"  ShowHeaderWhenEmpty="true" EmptyDataText="No se encontraron productos.">
+                                <asp:GridView ID="dgvProductos" runat="server" 
+                                    AutoGenerateColumns="False" 
+                                    DataKeyNames="Id" 
+                                    ShowHeaderWhenEmpty="true" 
+                                    EmptyDataText="No se encontraron productos."
+                                    EmptyDataRowStyle-CssClass="text-center text-muted py-4"
+                                    OnSelectedIndexChanged="dgvProductos_SelectedIndexChanged" 
+                                    CssClass="table table-striped table-hover border align-middle mb-0">
                                     <HeaderStyle CssClass="table-info" />
                                     <Columns>
                                         <asp:TemplateField HeaderText="Id">

@@ -137,7 +137,8 @@ namespace Presentacion.Mod_Inventario
         private void cargarTabla()
         {
             MarcaNegocio negocio = new MarcaNegocio();
-            dgvMarcas.DataSource = negocio.listar();
+            Session.Add("listaMarcas", negocio.listar());
+            dgvMarcas.DataSource = Session["listaMarcas"];
             dgvMarcas.DataBind();
         }
 
@@ -157,6 +158,14 @@ namespace Presentacion.Mod_Inventario
             divRbActivoSi.Visible = true;
             divRbActivoNo.Visible = false;
             lblError.Visible = false;
+        }
+
+        protected void txtFiltro_TextChanged(object sender, EventArgs e)
+        {
+            List<Marca> lista = (List<Marca>)Session["listaMarcas"];
+            List<Marca> listaFiltrada = lista.FindAll(x => x.Descripcion.ToUpper().Contains(txtFiltro.Text.ToUpper()));
+            dgvMarcas.DataSource = listaFiltrada;
+            dgvMarcas.DataBind();
         }
 
     }
