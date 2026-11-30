@@ -96,15 +96,15 @@ namespace Presentacion.Mod_Ventas
             //Obtengo el Id seleccionado y traigo la lista desde ProductoNegocio
             int idSeleccionado = int.Parse(ddlProducto.SelectedValue);
             ProductoNegocio negocio = new ProductoNegocio();
-            Producto productoSleccionado = negocio.listarConSP().Find(x => x.Id == idSeleccionado);
 
-            Producto productoSeleccionado = null;
+            Producto productoSeleccionado = negocio.listarConSP().Find(x => x.Id == idSeleccionado);
 
             if (productoSeleccionado != null)
-                txtPrecioVenta.Text = calcularPrecioVenta(productoSeleccionado).ToString();
+                txtPrecioVenta.Text = calcularPrecioVenta(productoSeleccionado).ToString("0.00");
             else
                 txtPrecioVenta.Text = string.Empty;
-         }
+        }
+
         protected void btnAgregarLinea_Click(object sender, EventArgs e)
         {
             try
@@ -217,6 +217,7 @@ namespace Presentacion.Mod_Ventas
             decimal montoGanancia = (prod.PrecioCompraActual * prod.PorcentajeGanancia) / 100;
             return prod.PrecioCompraActual + montoGanancia;
         }
+
         protected void btnConfirmar_Click(object sender, EventArgs e)
         {
             try
