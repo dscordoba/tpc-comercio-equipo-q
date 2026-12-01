@@ -241,5 +241,14 @@ namespace Negocio
                 datos.cerrarConexion();
             }
         }
+
+        public List<Cliente> listarActivosParaDesplegable()
+        {
+            return listarConSP()
+                .Where(x => x.Activo)
+                .OrderBy(x => x.Apellido, StringComparer.CurrentCultureIgnoreCase)
+                .ThenBy(x => x.Nombre, StringComparer.CurrentCultureIgnoreCase)
+                .ToList();
+        }
     }
 }

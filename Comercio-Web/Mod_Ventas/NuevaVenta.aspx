@@ -178,7 +178,7 @@
                     <div>
                         <div class="input-group mt-4">
                             <span class="input-group-text fw-bold" style="width: 110px;">Total</span>
-                            <asp:TextBox ID="txtTotalFinal" ClientIDMode="Static" runat="server" CssClass="form-control" ReadOnly="true"></asp:TextBox>
+                            <asp:TextBox ID="txtTotalFinal" ClientIDMode="Static" runat="server" CssClass="form-control" ReadOnly="true" Disabled="true"></asp:TextBox>
                         </div>
 
                         <!-- botones -->

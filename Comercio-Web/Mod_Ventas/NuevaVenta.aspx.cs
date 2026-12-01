@@ -39,14 +39,13 @@ namespace Presentacion.Mod_Ventas
         private void cargarClientes()
         {
             ClienteNegocio cliente = new ClienteNegocio();
-            List<Cliente> clientesActivos = cliente.listarConSP().FindAll(x => x.Activo);
 
-            ddlCliente.DataSource = clientesActivos;
+            ddlCliente.DataSource = cliente.listarActivosParaDesplegable();
             ddlCliente.DataTextField = "NombreCompleto";
             ddlCliente.DataValueField = "Id";
             ddlCliente.DataBind();
-            ddlCliente.Items.Insert(0, new ListItem("Seleccione un cliente", ""));
 
+            ddlCliente.Items.Insert(0, new ListItem("Seleccione un cliente", ""));
         }
 
         private void cargarGrilla()//revisar
@@ -73,8 +72,12 @@ namespace Presentacion.Mod_Ventas
         private void cargarProductos()
         {
             ProductoNegocio negocio = new ProductoNegocio();
-            List<Producto> productosActivos = negocio.listarConSP().FindAll(x => x.Activo);
-            productosActivos.Sort((a, b) => a.Nombre.CompareTo(b.Nombre));
+
+            // Filtra activos y ordena alfabéticamente ignorando mayúsculas/minúsculas y respetando acentos
+            List<Producto> productosActivos = negocio.listarConSP()
+                .Where(x => x.Activo)
+                .OrderBy(x => x.Nombre, StringComparer.CurrentCultureIgnoreCase)
+                .ToList();
 
             ddlProducto.DataSource = productosActivos;
             ddlProducto.DataTextField = "Nombre";
@@ -82,7 +85,6 @@ namespace Presentacion.Mod_Ventas
             ddlProducto.DataBind();
 
             ddlProducto.Items.Insert(0, new ListItem("Seleccione un producto", ""));
-                
         }
 
         protected void ddlProducto_SelectedIndexChanged(object sender, EventArgs e)
