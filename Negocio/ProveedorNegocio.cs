@@ -76,8 +76,59 @@ namespace Negocio
                 datos.cerrarConexion();
             }
         }
+        public bool ExisteCuit(string cuit, int idExcluir = 0)
+        {
+            ConexionDatos datos = new ConexionDatos();
+            try
+            {
+                datos.setearConsulta("SELECT COUNT (*) FROM PROVEEDORES WHERE Cuit = @Cuit AND Id != @Id");
+                datos.setearParametro("@Cuit", cuit);
+                datos.setearParametro("@Id", idExcluir);
+
+                datos.ejecutarLectura();
+                if(datos.Lector.Read())
+                {
+                    return Convert.ToInt32(datos.Lector[0]) > 0;
+                }
+                return false;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
+
+        public bool existeEmail(string email, int idExcluir = 0)
+        {
+            ConexionDatos datos = new ConexionDatos();
+            try
+            {
+                datos.setearConsulta("SELECT COUNT(*) FROM PROVEEDORES WHERE Email = @Email and Id != @Id");
+                datos.setearParametro("@Email", email);
+                datos.setearParametro("@Id", idExcluir);
+
+                datos.ejecutarLectura();
+                if (datos.Lector.Read())
+                    return Convert.ToInt32(datos.Lector[0]) > 0;
+
+                return false;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
         public void agregar(Proveedor nuevo)
         {
+            if(ExisteCuit(nuevo.Cuit))
+            {
+                throw new Exception("Ya existe un Proveedor registrado con ese Cuit.");
+            }
+            if(existeEmail(nuevo.Email))
+            {
+                throw new Exception("Ya existe un Proveedor registrado con ese Email.");
+            }
+
             ConexionDatos datos = new ConexionDatos();
             try
             {
