@@ -393,30 +393,21 @@ GO
 
 -- INSERT TABLA PRODUCTOS_PROVEEDORES
 INSERT INTO dbo.PRODUCTOS_PROVEEDORES (IdProducto, IdProveedor) VALUES 
-   -- (1, 1),  --(1, 2),  --(1, 4),
-   --(2, 1),  -- (2, 4),
-        (2, 7),
-    --(3, 2),  -- (3, 3), -- (3, 6),    (4, 1),     (4, 2), 
-    --(4, 5),    (5, 2),
-    -- (5, 5), (5, 6),
-   -- (6, 4),
-    (6, 7),
-    (7, 2), 
-    --(7, 5), (7, 6),
-    (8, 2), 
-    --(8, 6),
-    (9, 1),
-    -- (9, 5),
-    --(10, 4), 
-    (10, 7),
-    (11, 1),
-    -- (11, 4),    (12, 4), 
-    (12, 7),
-    --(13, 6), 
-    (13, 8),
-    (14, 1), 
-    --(14, 4), (14, 5),
-   -- (15, 5),
+   (1, 1), (1, 2), (1, 4),
+   (2, 1), (2, 4), (2, 7),
+   (3, 2), (3, 3), (3, 6),
+   (4, 1), (4, 2), 
+   (4, 5), (5, 2),
+   (5, 5), (5, 6),
+   (6, 4), (6, 7),
+    (7, 2), (7, 5), (7, 6),
+    (8, 2), (8, 6),
+    (9, 1), (9, 5),
+    (10, 4), (10, 7),
+    (11, 1), (11, 4), (12, 4), 
+    (12, 7), (13, 6), 
+    (13, 8), (14, 1), 
+    (14, 4), (14, 5), (15, 5),
     (15, 8);
 GO
 
@@ -464,19 +455,4 @@ INSERT INTO dbo.DETALLE_VENTAS (IdVenta, IdProducto, Cantidad, PrecioUnitario) V
     (3, 4, 2, 546000.00),
     (4, 7, 1, 1025000.00),
     (5, 9, 1, 624000.00);
-GO
-
-use COMERCIO_DB
-GO
-
-drop database COMERCIO_DB
-GO
-
-use master;
-go
-
-alter database COMERCIO_DB set single_user with rollback immediate;
-go
-
-drop database COMERCIO_DB;
 GO
