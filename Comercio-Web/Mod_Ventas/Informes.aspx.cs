@@ -37,11 +37,17 @@ namespace Comercio_Web.Mod_Ventas
                 VentaNegocio negocio = new VentaNegocio();
                 List<Usuario> vendedores = negocio.listarVendedores();
 
-                ddlVendedor.DataSource = vendedores.Select(u => new
-                {
-                    Id = u.Id,
-                    NombreCompleto = u.Apellido + ", " + u.Nombre
-                }).ToList();
+                // Ordena desplegable de vendedores
+                ddlVendedor.DataSource = vendedores
+                    .OrderBy(u => u.Apellido, StringComparer.CurrentCultureIgnoreCase)
+                    .ThenBy(u => u.Nombre, StringComparer.CurrentCultureIgnoreCase)
+                    .Select(u => new
+                    {
+                        Id = u.Id,
+                        NombreCompleto = u.Apellido + ", " + u.Nombre
+                    })
+                    .ToList();
+
                 ddlVendedor.DataValueField = "Id";
                 ddlVendedor.DataTextField = "NombreCompleto";
                 ddlVendedor.DataBind();
@@ -71,18 +77,43 @@ namespace Comercio_Web.Mod_Ventas
                     lista = lista.Where(x => x.UsuarioAsociado.Id == idVendedor).ToList();
                 }
 
-                // Filtro fechas 
-                if (!string.IsNullOrEmpty(txtFechaDesde.Text))
+                DateTime fechaMinimaValida = new DateTime(1900, 1, 1);
+                DateTime desde = fechaMinimaValida;
+                DateTime hasta = DateTime.MaxValue.Date;
+
+                // Validar fecha Desde
+                if (!string.IsNullOrWhiteSpace(txtFechaDesde.Text))
                 {
-                    DateTime desde = DateTime.Parse(txtFechaDesde.Text).Date;
-                    lista = lista.Where(x => x.Fecha.Date >= desde).ToList();
+                    if (!DateTime.TryParse(txtFechaDesde.Text, out desde) || desde.Date < fechaMinimaValida)
+                    {
+                        lblError.Text = "La fecha 'Desde' no es válida (debe ser posterior al año 1900).";
+                        lblError.Visible = true;
+                        return;
+                    }
+                    desde = desde.Date;
                 }
 
-                if (!string.IsNullOrEmpty(txtFechaHasta.Text))
+                // Validar fecha Hasta
+                if (!string.IsNullOrWhiteSpace(txtFechaHasta.Text))
                 {
-                    DateTime hasta = DateTime.Parse(txtFechaHasta.Text).Date;
-                    lista = lista.Where(x => x.Fecha.Date <= hasta).ToList();
+                    if (!DateTime.TryParse(txtFechaHasta.Text, out hasta) || hasta.Date < fechaMinimaValida)
+                    {
+                        lblError.Text = "La fecha 'Hasta' no es válida (debe ser posterior al año 1900).";
+                        lblError.Visible = true;
+                        return;
+                    }
+                    hasta = hasta.Date;
                 }
+
+                // Validar rango
+                if (desde > hasta)
+                {
+                    lblError.Text = "La fecha 'Desde' no puede ser mayor que la fecha 'Hasta'.";
+                    lblError.Visible = true;
+                    return;
+                }
+
+                lista = lista.Where(x => x.Fecha.Date >= desde && x.Fecha.Date <= hasta).ToList();
 
                 // Filtro cliente o factura
                 if (!string.IsNullOrWhiteSpace(txtBuscar.Text))

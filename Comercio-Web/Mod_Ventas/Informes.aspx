@@ -16,10 +16,6 @@
         </div>
     </div>
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <asp:Label ID="lblError" runat="server" CssClass="alert alert-danger py-1 px-3 mb-0" Visible="false"></asp:Label>
-    </div>
-
     <!-- Filtros -->
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-body">
@@ -39,7 +35,7 @@
                 </div>
                 <div class="col-md-3">
                     <label class="form-label fw-bold">Cliente o N° Factura</label>
-                    <asp:TextBox ID="txtBuscar" runat="server" CssClass="form-control" placeholder="Ej: Pérez o 00000001"></asp:TextBox>
+                    <asp:TextBox ID="txtBuscar" runat="server" CssClass="form-control" placeholder="Ej: Perez o 00000001"></asp:TextBox>
                 </div>
                 <!-- Filtro Vendedor (Solo visible para Admin) -->
                 <div id="divFiltroVendedor" runat="server" class="col-md-2">
@@ -51,7 +47,10 @@
                     <asp:Button ID="btnLimpiar" runat="server" Text="Limpiar" CssClass="btn btn-outline-secondary w-100" OnClick="btnLimpiar_Click" />
                 </div>
             </div>
-        </div>
+             <div class="mt-3">
+                <asp:Label ID="lblError" runat="server" CssClass="alert alert-danger d-block py-2 px-3 mb-0" Visible="false"></asp:Label>
+            </div>
+        </div>  
     </div>
 
     <!-- Resumen -->
@@ -83,7 +82,7 @@
                                 EmptyDataText="No se encontraron ventas para los filtros seleccionados."
                                 OnSelectedIndexChanged="dgvVentas_SelectedIndexChanged">
                     <EmptyDataRowStyle CssClass="text-center py-3 text-muted" />
-                    <HeaderStyle CssClass="table-light fw-bold" />
+                    <HeaderStyle CssClass="table-info fw-bold" />
                     <Columns>
                         <asp:BoundField DataField="NumeroFactura" HeaderText="N° Factura" />
                         <asp:BoundField DataField="Fecha" HeaderText="Fecha" DataFormatString="{0:dd/MM/yyyy HH:mm}" />
