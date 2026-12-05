@@ -70,7 +70,26 @@ namespace Negocio
                 datos.cerrarConexion();
             }
         }
+        public bool existeDescripcion(string descripcion, int idExcluir = 0)
+        {
+            ConexionDatos datos = new ConexionDatos();
+            try
+            {
+                datos.setearConsulta("SELECT COUNT(*) FROM CATEGORIAS WHERE Descripcion = @Descripcion AND Id != @Id");
+                datos.setearParametro("@Descripcion", descripcion);
+                datos.setearParametro("@Id", idExcluir);
 
+                datos.ejecutarLectura();
+                if (datos.Lector.Read())
+                    return Convert.ToInt32(datos.Lector[0]) > 0;
+
+                return false;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
         public void eliminarLogico(int id, bool activo = false)
         {
             ConexionDatos datos = new ConexionDatos();
@@ -94,6 +113,9 @@ namespace Negocio
         }
         public void agregar(Categoria nueva)
         {
+            if (existeDescripcion(nueva.Descripcion))
+                throw new Exception("Ya existe una Categoria registrada con esa Descripción");
+
             ConexionDatos datos = new ConexionDatos();
 
             try
