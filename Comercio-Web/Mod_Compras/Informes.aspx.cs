@@ -22,7 +22,9 @@ namespace Presentacion.Mod_Compras
             if (!IsPostBack)
             {
                 ProveedorNegocio proveedorNegocio = new ProveedorNegocio();
-                ddlProveedor.DataSource = proveedorNegocio.listar();
+                List<Proveedor> proveedores = proveedorNegocio.listar();
+                proveedores.Sort((a, b) => a.RazonSocial.CompareTo(b.RazonSocial));
+                ddlProveedor.DataSource = proveedores;
                 ddlProveedor.DataValueField = "Id";
                 ddlProveedor.DataTextField = "RazonSocial";
                 ddlProveedor.DataBind();
