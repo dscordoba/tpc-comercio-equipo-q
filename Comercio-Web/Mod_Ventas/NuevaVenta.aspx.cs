@@ -15,6 +15,11 @@ namespace Presentacion.Mod_Ventas
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            // Evita que el navegador guarde la página en el historial local (caché)
+            Response.Cache.SetCacheability(HttpCacheability.NoCache);
+            Response.Cache.SetNoStore();
+            Response.Cache.SetExpires(DateTime.UtcNow.AddMinutes(-1));
+
             if (!Seguridad.sesionActiva(Session["SessionActiva"]))
             {
                 Response.Redirect("~/Login.aspx", false);
@@ -244,7 +249,7 @@ namespace Presentacion.Mod_Ventas
                 decimal totalVenta = 0;
                 foreach (DetalleVenta item in detalle)
                 {
-                   totalVenta += item.Cantidad * item.PrecioUnitario;
+                    totalVenta += item.Cantidad * item.PrecioUnitario;
                 }
 
                 txtTotalFinal.Text = totalVenta.ToString("0.00");
@@ -254,11 +259,15 @@ namespace Presentacion.Mod_Ventas
 
                 Venta nuevaVenta = new Dominio.Venta();
                 nuevaVenta.NumeroFactura = numeroGenerado;
-                nuevaVenta.Fecha = DateTime.Now; 
+                nuevaVenta.Fecha = DateTime.Now;
 
-                nuevaVenta.ClienteAsociado = new Dominio.Cliente { Id = int.Parse(ddlCliente.SelectedValue)};
+                int idCliente = int.Parse(ddlCliente.SelectedValue);
+                ClienteNegocio clienteNegocio = new ClienteNegocio();
+                Cliente clienteFactura = clienteNegocio.listarActivosParaDesplegable().Find(x => x.Id == idCliente);
+               
+                nuevaVenta.ClienteAsociado = clienteFactura;
                 nuevaVenta.UsuarioAsociado = (Usuario)Session["SessionActiva"];
-
+                
                 nuevaVenta.TotalFinal = totalVenta;
 
                 int idVentaGenerada = venta.agregar(nuevaVenta);
@@ -275,6 +284,16 @@ namespace Presentacion.Mod_Ventas
                 Session["facturaVenta"] = nuevaVenta;
                 Session["facturaCliente"] = ddlCliente.SelectedItem.Text;
 
+                string correoDestino = "sin-email@comercio.com";
+                if (nuevaVenta.ClienteAsociado != null && !string.IsNullOrEmpty(nuevaVenta.ClienteAsociado.Email))
+                {
+                    correoDestino = nuevaVenta.ClienteAsociado.Email;
+                }
+
+                EmailServices emailService = new EmailServices();
+                emailService.armarCorreo(correoDestino, ddlCliente.SelectedItem.Text, nuevaVenta);
+                emailService.enviarCorreo();
+
                 limpiarFormulario();
                 Response.Redirect("~/Mod_Ventas/Factura.aspx", false);
             }
@@ -284,10 +303,12 @@ namespace Presentacion.Mod_Ventas
                 lblError.Visible = true;
             }
         }
+
         protected void btnCancelar_Click(Object sender, EventArgs e)
         {
             limpiarFormulario();
         }
+
         protected void limpiarFormulario()
         {
             Session.Remove("DetalleVenta");
