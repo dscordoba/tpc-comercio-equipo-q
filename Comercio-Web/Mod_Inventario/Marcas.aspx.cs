@@ -13,6 +13,7 @@ namespace Presentacion.Mod_Inventario
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            txtDescripcion.CssClass = "form-control";
             if (!Seguridad.esAdmin(Session["SessionActiva"]))
             {
                 Session.Add("error", "Se requiere permiso de administrador para acceder a esta pantalla.");
@@ -101,6 +102,7 @@ namespace Presentacion.Mod_Inventario
             {
                 lblError.Text = ex.Message;
                 lblError.Visible = true;
+                txtDescripcion.CssClass = "form-control is-invalid";
             }
         }
 

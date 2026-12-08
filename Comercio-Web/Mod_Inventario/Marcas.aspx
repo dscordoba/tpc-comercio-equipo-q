@@ -2,11 +2,15 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script>
-        function validarMarca() {
-            const valDescripcion = validarRequerido(document.getElementById("txtDescripcion"));
+    function validarMarca() {
+        const txtDescripcion = document.getElementById("txtDescripcion");
+        const valDescripcion = validarRequerido(txtDescripcion);
 
-            return valDescripcion;
-        }
+  
+        txtDescripcion.classList.remove("is-valid");
+
+        return valDescripcion;
+    }
     </script>
 </asp:Content>
 

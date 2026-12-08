@@ -36,6 +36,9 @@ namespace Negocio
         // agrega una marca nueva a la base
         public void agregar(Marca nueva)
         {
+            if (existeDescripcion(nueva.Descripcion))
+                throw new Exception("Ya existe una marca registrada con esa descripción");
+
             ConexionDatos datos = new ConexionDatos();
 
             try
@@ -43,7 +46,7 @@ namespace Negocio
                 datos.setearConsulta("INSERT INTO MARCAS (Descripcion) VALUES (@descripcion)");
 
                 datos.setearParametro("@descripcion", nueva.Descripcion);
-                
+
 
                 datos.ejecutarAccion();
             }
@@ -60,6 +63,9 @@ namespace Negocio
         // cambia los datos de una marca que ya existe
         public void modificar(Marca marca)
         {
+            if (existeDescripcion(marca.Descripcion, marca.Id))
+                throw new Exception("Ya existe una marca registrada con esa descripción");
+
             ConexionDatos datos = new ConexionDatos();
 
             try
@@ -68,7 +74,7 @@ namespace Negocio
 
                 datos.setearParametro("@id", marca.Id);
                 datos.setearParametro("@descripcion", marca.Descripcion);
-                
+
 
                 datos.ejecutarAccion();
             }
@@ -95,6 +101,34 @@ namespace Negocio
                 datos.setearParametro("@activo", activo);
 
                 datos.ejecutarAccion();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                datos.cerrarConexion();
+            }
+        }
+
+        // dice si ya hay otra marca con esa descripcion
+        public bool existeDescripcion(string descripcion, int idExcluir = 0)
+        {
+            ConexionDatos datos = new ConexionDatos();
+
+            try
+            {
+                datos.setearConsulta("SELECT COUNT(1) FROM MARCAS WHERE Descripcion = @descripcion AND Id != @id");
+                datos.setearParametro("@descripcion", descripcion);
+                datos.setearParametro("@id", idExcluir);
+                datos.ejecutarLectura();
+
+                if (datos.Lector.Read())
+                {
+                    return Convert.ToInt32(datos.Lector[0]) > 0;
+                }
+                return false;
             }
             catch (Exception ex)
             {
