@@ -40,8 +40,8 @@ namespace Presentacion.Inventario
         }
 
         // Carga los desplegables de MARCA, CATEGORÍA Y PROVEEDORES (Solo activos)
-        private void cargarDesplegables()
-        {
+       private void cargarDesplegables()
+       {
             MarcaNegocio marcaNegocio = new MarcaNegocio();
             CategoriaNegocio categoriaNegocio = new CategoriaNegocio();
             ProveedorNegocio proveedorNegocio = new ProveedorNegocio();
@@ -49,21 +49,21 @@ namespace Presentacion.Inventario
             try
             {
                 // Categorías
-                ddlCategoria.DataSource = categoriaNegocio.listar().FindAll(x => x.Activo);
+                ddlCategoria.DataSource = categoriaNegocio.listar().FindAll(x => x.Activo).OrderBy(x => x.Descripcion).ToList();
                 ddlCategoria.DataValueField = "Id";
                 ddlCategoria.DataTextField = "Descripcion";
                 ddlCategoria.DataBind();
                 ddlCategoria.Items.Insert(0, new ListItem("Seleccione una categoría", ""));
 
                 // Marcas 
-                ddlMarca.DataSource = marcaNegocio.listar().FindAll(x => x.Activo);
+                ddlMarca.DataSource = marcaNegocio.listar().FindAll(x => x.Activo).OrderBy(x => x.Descripcion).ToList();
                 ddlMarca.DataValueField = "Id";
                 ddlMarca.DataTextField = "Descripcion";
                 ddlMarca.DataBind();
                 ddlMarca.Items.Insert(0, new ListItem("Seleccione una marca", ""));
 
                 // Proveedores 
-                lbProveedores.DataSource = proveedorNegocio.listar().FindAll(x => x.Activo);
+                lbProveedores.DataSource = proveedorNegocio.listar().FindAll(x => x.Activo).OrderBy(x => x.RazonSocial).ToList();
                 lbProveedores.DataValueField = "Id";
                 lbProveedores.DataTextField = "RazonSocial";
                 lbProveedores.DataBind();

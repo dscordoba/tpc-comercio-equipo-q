@@ -164,7 +164,7 @@
                             </div>
 
                             <div class="input-group mb-3">
-                                <span class="input-group-text fw-bold justify-content-center" style="width: 110px;">Activo</span>
+                                <span class="input-group-text fw-bold ps-3" style="width: 110px;">Activo</span>
 
                                 <div class="form-control bg-white d-flex align-items-center justify-content-center gap-3">
         
