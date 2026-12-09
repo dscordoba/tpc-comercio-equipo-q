@@ -42,7 +42,6 @@ namespace Presentacion.Mod_Compras
             try
             {
                 lblError.Visible = false;
-                pnlDetalle.Visible = false;
 
                 int idProveedor = int.Parse(ddlProveedor.SelectedValue);
 
@@ -105,10 +104,16 @@ namespace Presentacion.Mod_Compras
             List<Compra> lista = (List<Compra>)Session["informeCompras"];
             Compra seleccionada = lista[dgvCompras.SelectedIndex];
 
-            lblTituloDetalle.Text = "Detalle de la compra " + seleccionada.NumeroFactura + " - " + seleccionada.ProveedorAsociado.RazonSocial;
-            dgvDetalle.DataSource = seleccionada.LineasCompra;
-            dgvDetalle.DataBind();
-            pnlDetalle.Visible = true;
+            lblModalFactura.Text = seleccionada.NumeroFactura;
+            lblModalFecha.Text = seleccionada.Fecha.ToString("dd/MM/yyyy");
+            lblModalProveedor.Text = seleccionada.ProveedorAsociado.RazonSocial;
+            lblModalTotal.Text = seleccionada.Total.ToString("C2");
+
+            dgvDetalleCompra.DataSource = seleccionada.LineasCompra;
+            dgvDetalleCompra.DataBind();
+
+            // abre el modal
+            ClientScript.RegisterStartupScript(this.GetType(), "AbrirModalCompra", "abrirModalGlobal('modalDetalleCompra');", true);
         }
     }
 }

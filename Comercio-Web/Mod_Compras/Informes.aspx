@@ -5,6 +5,8 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 
+
+
     <!-- el camino de arriba -->
     <div class="row mb-3">
         <div class="col-12">
@@ -101,35 +103,57 @@
             </div>
         </div>
 
-    <!-- detalle de la compra elegida -->
-    <asp:Panel ID="pnlDetalle" runat="server" Visible="false">
-        <div class="card shadow-sm border-0">
-            <div class="card-body p-3 p-md-4">
-
-                <h4 class="text-center mb-3">
-                    <asp:Label ID="lblTituloDetalle" runat="server"></asp:Label>
-                </h4>
-
-                <div class="table-responsive">
-                    <asp:GridView ID="dgvDetalle" runat="server"
-                        AutoGenerateColumns="False"
-                        CssClass="table table-striped table-hover border align-middle mb-0">
-                        <HeaderStyle CssClass="table-info" />
-                        <Columns>
-                            <asp:TemplateField HeaderText="Producto">
-                                <ItemTemplate>
-                                    <%# Eval("ProductoAsociado.Nombre") %>
-                                </ItemTemplate>
-                            </asp:TemplateField>
-                            <asp:BoundField DataField="Cantidad" HeaderText="Cantidad" />
-                            <asp:BoundField DataField="PrecioCompra" HeaderText="Precio" DataFormatString="{0:C}" />
-                            <asp:BoundField DataField="Subtotal" HeaderText="Subtotal" DataFormatString="{0:C}" />
-                        </Columns>
-                    </asp:GridView>
+  
+        <!-- MODAL DETALLE DE COMPRA -->
+    <div class="modal fade" id="modalDetalleCompra" tabindex="-1" aria-labelledby="modalDetalleCompraLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title fw-bold" id="modalDetalleCompraLabel">
+                        Detalle de Compra N° <asp:Label ID="lblModalFactura" runat="server"></asp:Label>
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
+                <div class="modal-body">
+                    <!-- Cabecera de la compra -->
+                    <div class="row mb-3 p-2 bg-light rounded">
+                        <div class="col-md-6">
+                            <p class="mb-0"><strong>Fecha:</strong> <asp:Label ID="lblModalFecha" runat="server"></asp:Label></p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-0"><strong>Proveedor:</strong> <asp:Label ID="lblModalProveedor" runat="server"></asp:Label></p>
+                        </div>
+                    </div>
 
+                    <!-- Tabla de Productos -->
+                    <div class="table-responsive">
+                        <asp:GridView ID="dgvDetalleCompra" runat="server" AutoGenerateColumns="false"
+                                      CssClass="table table-sm table-bordered align-middle mb-0">
+                            <HeaderStyle CssClass="table-light fw-bold" />
+                            <Columns>
+                                <asp:TemplateField HeaderText="Producto">
+                                    <ItemTemplate>
+                                        <%# Eval("ProductoAsociado.Nombre") %>
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                                <asp:BoundField DataField="Cantidad" HeaderText="Cant." ItemStyle-CssClass="text-center" HeaderStyle-CssClass="text-center" />
+                                <asp:BoundField DataField="PrecioCompra" HeaderText="Precio Unit." DataFormatString="{0:C2}" ItemStyle-CssClass="text-end" HeaderStyle-CssClass="text-end" />
+                                <asp:BoundField DataField="Subtotal" HeaderText="Subtotal" DataFormatString="{0:C2}" ItemStyle-CssClass="text-end fw-bold" HeaderStyle-CssClass="text-end" />
+                            </Columns>
+                        </asp:GridView>
+                    </div>
+
+                    <!-- Total -->
+                    <div class="d-flex justify-content-end mt-3">
+                        <h4 class="fw-bold text-success mb-0">
+                            Total: <asp:Label ID="lblModalTotal" runat="server"></asp:Label>
+                        </h4>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
             </div>
         </div>
-    </asp:Panel>
-
+    </div>
 </asp:Content>

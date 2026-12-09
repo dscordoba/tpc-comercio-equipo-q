@@ -96,30 +96,48 @@ namespace Presentacion.Mod_Compras
         protected global::System.Web.UI.WebControls.GridView dgvCompras;
 
         /// <summary>
-        /// Control pnlDetalle.
+        /// Control lblModalFactura.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlDetalle;
+        protected global::System.Web.UI.WebControls.Label lblModalFactura;
 
         /// <summary>
-        /// Control lblTituloDetalle.
+        /// Control lblModalFecha.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblTituloDetalle;
+        protected global::System.Web.UI.WebControls.Label lblModalFecha;
 
         /// <summary>
-        /// Control dgvDetalle.
+        /// Control lblModalProveedor.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView dgvDetalle;
+        protected global::System.Web.UI.WebControls.Label lblModalProveedor;
+
+        /// <summary>
+        /// Control dgvDetalleCompra.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.GridView dgvDetalleCompra;
+
+        /// <summary>
+        /// Control lblModalTotal.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblModalTotal;
     }
 }
