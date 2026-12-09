@@ -79,7 +79,7 @@
                             <%-- Solo visible si es ADMIN --%>
                             <% if (Seguridad.esAdmin(Session["SessionActiva"])) { %>
                                 <a href="~/Mod_Compras/Informes.aspx" runat="server" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0">
-                                    <span>Compras ingresadas</span>
+                                    <span>Compras realizadas</span>
                                     <asp:Label ID="lblComprasHoy" runat="server" CssClass="badge bg-dark rounded-pill" Text="0"></asp:Label>
                                 </a>
                             <% } %>
