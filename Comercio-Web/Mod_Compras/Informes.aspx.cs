@@ -91,6 +91,15 @@ namespace Presentacion.Mod_Compras
             cargarInforme();
         }
 
+        protected void btnLimpiar_Click(object sender, EventArgs e)
+        {
+            ddlProveedor.SelectedIndex = 0;
+            txtDesde.Text = string.Empty;
+            txtHasta.Text = string.Empty;
+
+            cargarInforme();
+        }
+
         protected void dgvCompras_SelectedIndexChanged(object sender, EventArgs e)
         {
             List<Compra> lista = (List<Compra>)Session["informeCompras"];

@@ -17,94 +17,89 @@
         </div>
     </div>
 
-    <!-- filtros -->
-    <div class="card shadow-sm border-0 mb-3">
-        <div class="card-body p-3 p-md-4">
+            <!-- filtros -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
 
-            <h3 class="text-center mb-3 mb-md-4">Informe de Compras</h3>
+                <div class="d-flex justify-content-center align-items-center mb-4">
+                    <h3 class="fw-bold text-primary mb-0">Informe de Compras</h3>
+                </div>
 
-            <div class="row g-3">
-                <div class="col-12 col-md-4">
-                    <div class="input-group">
-                        <span class="input-group-text fw-bold">Proveedor</span>
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Proveedor</label>
                         <asp:DropDownList ID="ddlProveedor" runat="server" CssClass="form-select" AppendDataBoundItems="true">
                             <asp:ListItem Text="Todos" Value="0" />
                         </asp:DropDownList>
                     </div>
-                </div>
-                <div class="col-12 col-md-3">
-                    <div class="input-group">
-                        <span class="input-group-text fw-bold">Desde</span>
+                    <div class="col-md-2">
+                        <label class="form-label fw-bold">Desde</label>
                         <asp:TextBox ID="txtDesde" runat="server" CssClass="form-control" TextMode="Date"></asp:TextBox>
                     </div>
-                </div>
-                <div class="col-12 col-md-3">
-                    <div class="input-group">
-                        <span class="input-group-text fw-bold">Hasta</span>
+                    <div class="col-md-2">
+                        <label class="form-label fw-bold">Hasta</label>
                         <asp:TextBox ID="txtHasta" runat="server" CssClass="form-control" TextMode="Date"></asp:TextBox>
                     </div>
+                    <div class="col-md-4 d-flex gap-2 ms-auto">
+                        <asp:Button ID="btnBuscar" runat="server" Text="Filtrar" CssClass="btn btn-primary w-100" OnClick="btnBuscar_Click" />
+                        <asp:Button ID="btnLimpiar" runat="server" Text="Limpiar" CssClass="btn btn-outline-secondary w-100" OnClick="btnLimpiar_Click" />
+                    </div>
                 </div>
-                <div class="col-12 col-md-2 d-grid">
-                    <asp:Button ID="btnBuscar" runat="server" Text="Buscar" CssClass="btn btn-primary" OnClick="btnBuscar_Click" />
+
+                <div class="mt-3">
+                    <asp:Label ID="lblError" runat="server" CssClass="alert alert-danger d-block py-2 px-3 mb-0" Visible="false"></asp:Label>
                 </div>
-            </div>
 
-            <asp:Label ID="lblError" runat="server" CssClass="text-danger fw-bold d-block mt-3" Visible="false"></asp:Label>
-
-        </div>
-    </div>
-
-    <!-- resumen -->
-    <div class="row mb-3">
-        <div class="col-12 col-md-6 mb-3 mb-md-0">
-            <div class="card shadow-sm border-0">
-                <div class="card-body text-center">
-                    <div class="text-secondary">Cantidad de compras</div>
-                    <asp:Label ID="lblCantidadCompras" runat="server" CssClass="fs-3 fw-bold" Text="0"></asp:Label>
-                </div>
             </div>
         </div>
-        <div class="col-12 col-md-6">
-            <div class="card shadow-sm border-0">
-                <div class="card-body text-center">
-                    <div class="text-secondary">Total comprado</div>
-                    <asp:Label ID="lblTotalComprado" runat="server" CssClass="fs-3 fw-bold" Text="$ 0,00"></asp:Label>
+            <!-- resumen -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm bg-light">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <span class="fw-bold text-secondary">Cantidad de Compras</span>
+                        <asp:Label ID="lblCantidadCompras" runat="server" CssClass="fs-4 fw-bold text-dark" Text="0"></asp:Label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm bg-light">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <span class="fw-bold text-secondary">Total Comprado</span>
+                        <asp:Label ID="lblTotalComprado" runat="server" CssClass="fs-4 fw-bold text-success" Text="$ 0,00"></asp:Label>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- listado de compras -->
-    <div class="card shadow-sm border-0 mb-3">
-        <div class="card-body p-3 p-md-4">
-
-            <h4 class="text-center mb-3">Compras</h4>
-
-            <div class="table-responsive">
-                <asp:GridView ID="dgvCompras" runat="server"
-                    OnSelectedIndexChanged="dgvCompras_SelectedIndexChanged"
-                    AutoGenerateColumns="False"
-                    ShowHeaderWhenEmpty="True"
-                    EmptyDataText="No hay compras para los filtros elegidos"
-                    CssClass="table table-striped table-hover border align-middle mb-0">
-                    <HeaderStyle CssClass="table-info" />
-                    <Columns>
-                        <asp:BoundField DataField="Fecha" HeaderText="Fecha" DataFormatString="{0:dd/MM/yyyy}" />
-                        <asp:BoundField DataField="NumeroFactura" HeaderText="Nro. Factura" />
-                        <asp:TemplateField HeaderText="Proveedor">
-                            <ItemTemplate>
-                                <%# Eval("ProveedorAsociado.RazonSocial") %>
-                            </ItemTemplate>
-                        </asp:TemplateField>
-                        <asp:BoundField DataField="CantidadProductos" HeaderText="Productos" />
-                        <asp:BoundField DataField="Total" HeaderText="Total" DataFormatString="{0:C}" />
-                        <asp:CommandField ShowSelectButton="true" SelectText="Ver detalle" />
-                    </Columns>
-                </asp:GridView>
+           <!-- listado de compras -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <asp:GridView ID="dgvCompras" runat="server"
+                        OnSelectedIndexChanged="dgvCompras_SelectedIndexChanged"
+                        AutoGenerateColumns="False"
+                        CssClass="table table-hover align-middle mb-0" GridLines="None"
+                        ShowHeaderWhenEmpty="True"
+                        EmptyDataText="No se encontraron compras para los filtros seleccionados.">
+                        <EmptyDataRowStyle CssClass="text-center py-3 text-muted" />
+                        <HeaderStyle CssClass="table-info fw-bold" />
+                        <Columns>
+                            <asp:BoundField DataField="Fecha" HeaderText="Fecha" DataFormatString="{0:dd/MM/yyyy}" />
+                            <asp:BoundField DataField="NumeroFactura" HeaderText="N° Factura" />
+                            <asp:TemplateField HeaderText="Proveedor">
+                                <ItemTemplate>
+                                    <%# Eval("ProveedorAsociado.RazonSocial") %>
+                                </ItemTemplate>
+                            </asp:TemplateField>
+                            <asp:BoundField DataField="CantidadProductos" HeaderText="Productos" />
+                            <asp:BoundField DataField="Total" HeaderText="Total" DataFormatString="{0:C2}" ItemStyle-CssClass="fw-bold text-success" />
+                            <asp:CommandField ShowSelectButton="true" SelectText="Ver Detalle" ControlStyle-CssClass="btn btn-sm btn-outline-primary" />
+                        </Columns>
+                    </asp:GridView>
+                </div>
             </div>
-
         </div>
-    </div>
 
     <!-- detalle de la compra elegida -->
     <asp:Panel ID="pnlDetalle" runat="server" Visible="false">
