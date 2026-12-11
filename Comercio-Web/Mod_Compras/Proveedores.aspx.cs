@@ -135,6 +135,7 @@ namespace Presentacion.Compras
                 {
                     Proveedor seleccionado = (Proveedor)Session["proveedorSeleccionado"];
                     proveedor.Id = seleccionado.Id;
+                    proveedor.Activo = seleccionado.Activo;
                     negocio.modificar(proveedor);
                 }
 
